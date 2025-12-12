@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>khotouba أخر أجل 💍</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+            background-color: #f0f0f0;
+        }
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 40px;
+        }
+        #countdown {
+            font-size: 4em;
+            color: #d9534f;
+            margin-bottom: 20px;
+        }
+        #message {
+            font-size: 1.5em;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <h1>khotouba أخر أجل 💍</h1>
+    <div id="countdown">Chargement...</div>
+    <div id="message">The Last Chance</div>
+
+    <script>
+        // Date cible
+        const targetDate = new Date("April 4, 2026 00:00:00").getTime();
+
+        const countdown = () => {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            if (distance < 0) {
+                document.getElementById("countdown").innerHTML = "Le moment est arrivé !";
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("countdown").innerHTML = 
+                days + "j " + hours + "h " + minutes + "m " + seconds + "s ";
+        }
+
+        setInterval(countdown, 1000);
+    </script>
+</body>
+</html>
